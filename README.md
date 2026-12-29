@@ -8,7 +8,7 @@
 python3 -m http.server 8000
 ```
 
-`http://localhost:8000/` を開きます。ビルドや外部APIは不要です。Cloudflare Workers Static Assetsなどでリポジトリのルートを静的ファイルとして公開できます。
+`http://localhost:8000/` を開きます。ビルドや外部APIは不要です。Cloudflare Workers Static Assetsで公開する際は `sh build.sh` を実行して `dist/` を生成します。
 
 ## 学校データ
 
@@ -16,4 +16,4 @@ python3 -m http.server 8000
 
 ## 公開・計測
 
-Cloudflare Workersの静的アセットとして配信します。ビルドコマンドは `sh build.sh`、デプロイコマンドは `npx wrangler deploy` です。Google Analytics 4 は `guess.stu345.com` でのみ有効で、質問の回答や学校名は計測イベントに含めません。
+本番URLは https://guess.stu345.com/ です。Cloudflare Workersの静的アセットとして配信し、GitHubの `main` ブランチへのプッシュで自動デプロイします。ビルドコマンドは `sh build.sh`、デプロイコマンドは `npx wrangler deploy` です。Google Analytics 4 は `guess.stu345.com` でのみ有効で、質問の回答や学校名は計測イベントに含めません。
