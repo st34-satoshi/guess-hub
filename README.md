@@ -17,3 +17,7 @@ python3 -m http.server 8000
 ## 公開・計測
 
 本番URLは https://guess.stu345.com/ です。Cloudflare Workersの静的アセットとして配信し、GitHubの `main` ブランチへのプッシュで自動デプロイします。ビルドコマンドは `sh build.sh`、デプロイコマンドは `npx wrangler deploy` です。Google Analytics 4 は `guess.stu345.com` でのみ有効で、質問の回答や学校名は計測イベントに含めません。
+
+## 広告
+
+本番の `/schools/` だけで、ヘッダー直下に固定広告（guess-hub-schools-top、320×50px）、ゲームと説明欄の間にレスポンシブ広告（guess-hub-schools-bottom）を表示します。初期表示幅が320px未満のときは下部のみをリクエストします。回答・再プレイ時の再リクエストはありません。広告コードに学校名や回答を渡しません。ローカルやプレビューでは配信スクリプトを読み込みません。
