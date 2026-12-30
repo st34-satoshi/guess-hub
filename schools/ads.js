@@ -1,24 +1,26 @@
 // Keep both slots outside the game so answers and replays never refresh them.
 if (window.location.hostname === 'guess.stu345.com') {
-  const topSlot = document.querySelector('.school-ad-top');
   const bottomSlot = document.querySelector('.school-ad-bottom');
   const client = bottomSlot.querySelector('ins').dataset.adClient;
-  const slots = [bottomSlot];
-  if (window.matchMedia('(min-width: 320px)').matches) {
-    slots.unshift(topSlot);
-  } else {
-    // AdSense fills the first available ins, so don't leave a hidden one ahead of it.
-    topSlot.remove();
-  }
+  const adsense = document.createElement('script');
+  adsense.async = true;
+  adsense.crossOrigin = 'anonymous';
+  adsense.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+  adsense.onerror = () => { bottomSlot.hidden = true; };
+  bottomSlot.hidden = false;
+  (window.adsbygoogle = window.adsbygoogle || []).push({});
+  document.head.appendChild(adsense);
 
-  const script = document.createElement('script');
-  script.async = true;
-  script.crossOrigin = 'anonymous';
-  script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
-  script.onerror = () => slots.forEach(slot => slot.hidden = true);
-  for (const slot of slots) {
-    slot.hidden = false;
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  if (window.matchMedia('(min-width: 320px)').matches) {
+    const topSlot = document.querySelector('.school-ad-top');
+    const id = topSlot.querySelector('.admax-ads').dataset.admaxId;
+    const admax = document.createElement('script');
+    admax.async = true;
+    admax.charset = 'utf-8';
+    admax.src = 'https://adm.shinobi.jp/st/t.js';
+    admax.onerror = () => { topSlot.hidden = true; };
+    topSlot.hidden = false;
+    (window.admaxads = window.admaxads || []).push({ admax_id: id, type: 'banner' });
+    document.head.appendChild(admax);
   }
-  document.head.appendChild(script);
 }
