@@ -10,6 +10,7 @@
 }
 .school-ad > span { display: block; }
 .school-ad-top { padding-top: 12px; line-height: 0; }
+.school-ad-top .admax-ads { width: 320px; min-height: 50px; }
 .school-ad-top > span { line-height: 20px; }
 @media (max-width: 359px) {
   .school-ad-top { margin-inline: -20px; }
