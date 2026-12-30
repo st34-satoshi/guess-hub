@@ -4,12 +4,21 @@
 .share-school-label{margin:17px 0 5px;color:#708779;font-size:10px;font-weight:700}.share-school-name{margin:0;font-family:Georgia,"Yu Mincho",serif;font-size:clamp(16px,4.4vw,21px);font-weight:800;line-height:1.45;overflow-wrap:anywhere}.share-school-name+.share-subtitle{margin-top:10px}
 
 .school-ad {
-  padding: 110px 0 48px;
   text-align: center;
   font-size: 11px;
   color: #62766a;
 }
-.school-ad > span { display: block; margin-bottom: 8px; }
+.school-ad > span { display: block; }
+.school-ad-top { padding-top: 12px; line-height: 0; }
+.school-ad-top > span { line-height: 20px; }
+@media (max-width: 359px) {
+  .school-ad-top { margin-inline: -20px; }
+}
+@media (max-width: 319px) {
+  .school-ad-top { display: none; }
+}
+.school-ad-bottom { padding: 110px 0 48px; }
+.school-ad-bottom > span { margin-bottom: 8px; }
 .school-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .about-meta summary { cursor: pointer; text-decoration: underline; }
 .about-meta details p { margin-top: 8px; }
