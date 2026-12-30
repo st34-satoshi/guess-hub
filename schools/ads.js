@@ -1,26 +1,24 @@
-// Keep both slots outside the game so answers and replays never refresh them.
+// Register each visible slot once, outside the game and its replay loop.
 if (window.location.hostname === 'guess.stu345.com') {
-  const bottomSlot = document.querySelector('.school-ad-bottom');
-  const client = bottomSlot.querySelector('ins').dataset.adClient;
-  const adsense = document.createElement('script');
-  adsense.async = true;
-  adsense.crossOrigin = 'anonymous';
-  adsense.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
-  adsense.onerror = () => { bottomSlot.hidden = true; };
-  bottomSlot.hidden = false;
-  (window.adsbygoogle = window.adsbygoogle || []).push({});
-  document.head.appendChild(adsense);
+  const slots = document.querySelectorAll('.school-ad');
+  for (const slot of slots) slot.hidden = false;
 
-  if (window.matchMedia('(min-width: 320px)').matches) {
-    const topSlot = document.querySelector('.school-ad-top');
-    const id = topSlot.querySelector('.admax-ads').dataset.admaxId;
+  // CSS hides fixed-size banners that don't fit the viewport.
+  const visible = Array.from(slots).filter(slot => slot.offsetWidth > 0);
+  for (const slot of slots) slot.hidden = !visible.includes(slot);
+  if (visible.length) {
+    const queue = window.admaxads = window.admaxads || [];
+    for (const slot of visible) {
+      const id = slot.querySelector('.admax-ads').dataset.admaxId;
+      queue.push({ admax_id: id, type: 'banner' });
+    }
     const admax = document.createElement('script');
     admax.async = true;
     admax.charset = 'utf-8';
     admax.src = 'https://adm.shinobi.jp/st/t.js';
-    admax.onerror = () => { topSlot.hidden = true; };
-    topSlot.hidden = false;
-    (window.admaxads = window.admaxads || []).push({ admax_id: id, type: 'banner' });
+    admax.onerror = () => {
+      for (const slot of slots) slot.hidden = true;
+    };
     document.head.appendChild(admax);
   }
 }

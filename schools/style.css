@@ -13,13 +13,16 @@
 .school-ad-top .admax-ads { width: 320px; min-height: 50px; }
 .school-ad-top > span { line-height: 20px; }
 @media (max-width: 359px) {
-  .school-ad-top { margin-inline: -20px; }
+  .school-ad { margin-inline: -20px; }
 }
 @media (max-width: 319px) {
   .school-ad-top { display: none; }
 }
 .school-ad-bottom { padding: 110px 0 48px; }
 .school-ad-bottom > span { margin-bottom: 8px; }
-.school-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.school-ad-bottom .admax-ads { width: 300px; min-height: 250px; }
+@media (max-width: 299px) {
+  .school-ad-bottom { display: none; }
+}
 .about-meta summary { cursor: pointer; text-decoration: underline; }
 .about-meta details p { margin-top: 8px; }
