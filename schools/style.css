@@ -22,3 +22,5 @@
 .school-ad:has(ins[data-ad-status="unfilled"]) { display: none; }
 .about-meta summary { cursor: pointer; text-decoration: underline; }
 .about-meta details p { margin-top: 8px; }
+
+/* Temporary preview trigger check */
